@@ -6,9 +6,9 @@
 
 declare(strict_types=1);
 
-namespace Foresi\CashFlow\Infrastructure\Navigation;
+namespace Foresi\CashFlow\Integration\Ui\Navigation;
 
-use Foresi\CashFlow\Infrastructure\Controller\CashFlowController;
+use Foresi\CashFlow\Integration\Ui\Controller\CashFlowController;
 use Foresi\Identity\Contract\StaffCheck;
 use Foresi\Ui\Contract\Navigation\CoreNavigationAreas;
 use Foresi\Ui\Contract\Navigation\NavigationItem;

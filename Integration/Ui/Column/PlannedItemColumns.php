@@ -6,12 +6,13 @@
 
 declare(strict_types=1);
 
-namespace Foresi\CashFlow\Infrastructure\Column;
+namespace Foresi\CashFlow\Integration\Ui\Column;
 
 use Foresi\CashFlow\Application\CashFlowStore;
 use Foresi\CashFlow\Application\View\PlannedItemLists;
+use Foresi\CashFlow\Infrastructure\Column\PlannedItemRow;
 use Foresi\CashFlow\Infrastructure\ScenarioNames;
-use Foresi\CashFlow\Infrastructure\Screen\PlannedItemScreen;
+use Foresi\CashFlow\Integration\Ui\Screen\PlannedItemScreen;
 use Foresi\Shared\Domain\Money;
 use Foresi\Shared\Domain\View\AttributeType;
 use Foresi\Ui\Contract\Attribute;

@@ -14,7 +14,7 @@
 
 {% block dialog_body %}
     <form method="post" id="planned-end-form" action="{{ path(itemRoute ~ '_end', {id: item.id}) }}" class="grid gap-4" novalidate>
-        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\CashFlow\\Infrastructure\\Controller\\PlannedItemController::TOKEN')) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\CashFlow\\Integration\\Ui\\Controller\\PlannedItemController::TOKEN')) }}">
         <twig:Ui:TextInput type="date" name="on" id="on" :label="'cash_flow.planned.field.last_on'|trans" :value="values.on" :error="errors.on|default(null)" required />
     </form>
 {% endblock %}

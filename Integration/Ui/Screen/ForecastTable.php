@@ -6,18 +6,19 @@
 
 declare(strict_types=1);
 
-namespace Foresi\CashFlow\Infrastructure\Screen;
+namespace Foresi\CashFlow\Integration\Ui\Screen;
 
 use Foresi\CashFlow\Application\Forecast;
 use Foresi\CashFlow\Application\View\ForecastLists;
-use Foresi\CashFlow\Infrastructure\Column\ForecastColumns;
 use Foresi\CashFlow\Infrastructure\Column\ForecastRow;
-use Foresi\CashFlow\Infrastructure\Controller\CashFlowController;
+use Foresi\CashFlow\Infrastructure\Screen\ForecastScreen;
+use Foresi\CashFlow\Integration\Ui\Column\ForecastColumns;
+use Foresi\CashFlow\Integration\Ui\Controller\CashFlowController;
 use Foresi\Shared\Application\View\ListSlot;
-use Foresi\Shared\Application\View\ListTables;
 use Foresi\Shared\Application\View\ViewFilter;
 use Foresi\Shared\Application\View\WorkingFilter;
 use Foresi\Shared\Infrastructure\View\FilterSheet;
+use Foresi\Ui\Contract\ListTables;
 use Foresi\Ui\Contract\WorkingState;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -32,7 +33,6 @@ final readonly class ForecastTable
 
     public function __construct(
         private ForecastLists $lists,
-        /** @var ListTables<WorkingState> */
         private ListTables $listTable,
         private FilterSheet $filterSheet,
         private ForecastScreen $screen,

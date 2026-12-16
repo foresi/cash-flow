@@ -6,11 +6,12 @@
 
 declare(strict_types=1);
 
-namespace Foresi\CashFlow\Infrastructure\Column;
+namespace Foresi\CashFlow\Integration\Ui\Column;
 
 use Foresi\CashFlow\Application\Forecast;
 use Foresi\CashFlow\Application\PeriodForecast;
 use Foresi\CashFlow\Application\View\ForecastLists;
+use Foresi\CashFlow\Infrastructure\Column\ForecastRow;
 use Foresi\CashFlow\Infrastructure\Screen\ForecastScreen;
 use Foresi\Shared\Domain\Money;
 use Foresi\Shared\Domain\View\AttributeType;

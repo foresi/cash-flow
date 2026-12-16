@@ -10,7 +10,7 @@
 #}
 {% extends in_dialog() ? '@Ui/layout/dialog.html.twig' : '@Ui/layout/app.html.twig' %}
 
-{% set token = csrf_token(constant('Foresi\\CashFlow\\Infrastructure\\Controller\\ScenarioController::TOKEN')) %}
+{% set token = csrf_token(constant('Foresi\\CashFlow\\Integration\\Ui\\Controller\\ScenarioController::TOKEN')) %}
 {% set crumbs = [{label: 'nav.group.money'|trans}, {label: 'cash_flow.title'|trans, href: path('app_cash_flow')}, {label: 'cash_flow.scenarios.title'|trans}] %}
 {% set dialog_description = 'cash_flow.scenarios.description'|trans %}
 {% set dialog_reload = changed %}

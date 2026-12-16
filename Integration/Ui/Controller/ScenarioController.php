@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\CashFlow\Infrastructure\Controller;
+namespace Foresi\CashFlow\Integration\Ui\Controller;
 
 use Foresi\CashFlow\Application\CashFlowRefused;
 use Foresi\CashFlow\Application\CashFlowStore;

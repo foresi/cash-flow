@@ -6,13 +6,14 @@
 
 declare(strict_types=1);
 
-namespace Foresi\CashFlow\Infrastructure\Screen;
+namespace Foresi\CashFlow\Integration\Ui\Screen;
 
 use Foresi\CashFlow\Application\CashFlowStore;
 use Foresi\CashFlow\Application\Pairing;
 use Foresi\CashFlow\Application\PlannedItemRules;
 use Foresi\CashFlow\Application\PlannedItemVatRule;
 use Foresi\CashFlow\Application\PlannedItemWrites;
+use Foresi\CashFlow\Contract\CashFlowScreens;
 use Foresi\CashFlow\Contract\FlowCategory;
 use Foresi\CashFlow\Contract\FlowDirection;
 use Foresi\CashFlow\Contract\PairingState;
@@ -22,13 +23,14 @@ use Foresi\CashFlow\Domain\PlannedItem;
 use Foresi\CashFlow\Domain\PlannedItemVat;
 use Foresi\CashFlow\Domain\Scenario;
 use Foresi\CashFlow\Infrastructure\Column\PlannedItemRow;
+use Foresi\CashFlow\Infrastructure\Screen\ForecastScreen;
 use Foresi\Instance\Application\InstanceClock;
+use Foresi\Shared\Application\Format\MoneyText;
 use Foresi\Shared\Domain\Money;
 use Foresi\Shared\Domain\Schedule\Recurrence;
 use Foresi\Shared\Domain\Schedule\RecurrenceEnd;
 use Foresi\Shared\Domain\Schedule\RecurringSchedule;
 use Foresi\Ui\Contract\WorkingState;
-use Foresi\Ui\Format\MoneyText;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Translation\LocaleSwitcher;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -45,7 +47,7 @@ final readonly class PlannedItemScreen
     public const int OCCURRENCES = 6;
 
     /** The routes of the two lists, by direction. */
-    public const array LIST_ROUTES = ['in' => 'app_cash_flow_planned_income', 'out' => 'app_cash_flow_planned_costs'];
+    public const array LIST_ROUTES = CashFlowScreens::PLANNED;
 
     public function __construct(
         private InstanceClock $clock,
@@ -69,7 +71,7 @@ final readonly class PlannedItemScreen
      */
     public static function itemRoute(FlowDirection $direction): string
     {
-        return self::LIST_ROUTES[$direction->value].'_item';
+        return CashFlowScreens::plannedItem($direction);
     }
 
     public function title(FlowDirection $direction): string

@@ -10,7 +10,7 @@
 {% extends '@Ui/layout/record.html.twig' %}
 
 {% set crumbs = [{label: 'nav.group.money'|trans}, {label: listTitle, href: path(listRoute)}, {label: item.name}] %}
-{% set token = csrf_token(constant('Foresi\\CashFlow\\Infrastructure\\Controller\\PlannedItemController::TOKEN')) %}
+{% set token = csrf_token(constant('Foresi\\CashFlow\\Integration\\Ui\\Controller\\PlannedItemController::TOKEN')) %}
 {% set record_reload = true %}
 
 {% block title %}{{ item.name }}{% endblock %}

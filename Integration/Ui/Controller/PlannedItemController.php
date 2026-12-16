@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\CashFlow\Infrastructure\Controller;
+namespace Foresi\CashFlow\Integration\Ui\Controller;
 
 use Foresi\CashFlow\Application\CashFlowAccess;
 use Foresi\CashFlow\Application\CashFlowRefused;
@@ -22,19 +22,18 @@ use Foresi\CashFlow\Application\View\PlannedItemLists;
 use Foresi\CashFlow\Contract\FlowDirection;
 use Foresi\CashFlow\Domain\PlannedItem;
 use Foresi\CashFlow\Domain\Scenario;
-use Foresi\CashFlow\Infrastructure\Column\PlannedItemColumns;
 use Foresi\CashFlow\Infrastructure\Column\PlannedItemRow;
 use Foresi\CashFlow\Infrastructure\ScenarioNames;
-use Foresi\CashFlow\Infrastructure\Screen\PlannedItemScreen;
+use Foresi\CashFlow\Integration\Ui\Column\PlannedItemColumns;
+use Foresi\CashFlow\Integration\Ui\Screen\PlannedItemScreen;
 use Foresi\Instance\Application\InstanceClock;
 use Foresi\Shared\Application\View\ListSlot;
-use Foresi\Shared\Application\View\ListTables;
 use Foresi\Shared\Contract\Operation\Omitted;
 use Foresi\Shared\Contract\RefusalKind;
 use Foresi\Shared\Domain\Schedule\RecurrenceEnd;
 use Foresi\Shared\Infrastructure\Http\TypedNumber;
 use Foresi\Shared\Infrastructure\View\FilterSheet;
-use Foresi\Ui\Contract\WorkingState;
+use Foresi\Ui\Contract\ListTables;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -66,7 +65,6 @@ final class PlannedItemController extends AbstractController
         private readonly PlannedItemWrites $writes,
         private readonly PlannedItemScreen $screen,
         private readonly PlannedItemLists $lists,
-        /** @var ListTables<WorkingState> */
         private readonly ListTables $listTable,
         private readonly FilterSheet $filterSheet,
         private readonly CashFlowAccess $access,

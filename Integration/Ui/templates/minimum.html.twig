@@ -13,7 +13,7 @@
 
 {% block dialog_body %}
     <form method="post" id="cash-flow-minimum-form" action="{{ path('app_cash_flow_minimum') }}" class="grid gap-4" novalidate>
-        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\CashFlow\\Infrastructure\\Controller\\CashFlowController::MINIMUM_TOKEN')) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\CashFlow\\Integration\\Ui\\Controller\\CashFlowController::MINIMUM_TOKEN')) }}">
         <twig:Ui:TextInput name="amount" id="amount" :label="'cash_flow.minimum.field.amount'|trans" :help="'cash_flow.minimum.field.amount_help'|trans" :value="values.amount" :error="errors.amount|default(null)" inputmode="decimal" autocomplete="off" />
     </form>
 {% endblock %}

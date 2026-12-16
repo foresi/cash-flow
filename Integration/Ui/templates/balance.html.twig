@@ -13,7 +13,7 @@
 
 {% block dialog_body %}
     <form method="post" id="cash-flow-balance-form" action="{{ path('app_cash_flow_balance') }}" class="grid gap-4" novalidate>
-        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\CashFlow\\Infrastructure\\Controller\\CashFlowController::BALANCE_TOKEN')) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\CashFlow\\Integration\\Ui\\Controller\\CashFlowController::BALANCE_TOKEN')) }}">
         <twig:Ui:Select name="account" id="account" :label="'cash_flow.balance.field.account'|trans" :options="accounts" :value="values.account" :error="errors.account|default(null)" required />
         <div class="grid gap-4 sm:grid-cols-2">
             <twig:Ui:TextInput type="date" name="on" id="on" :label="'cash_flow.balance.field.on'|trans" :value="values.on" :error="errors.on|default(null)" max="{{ today }}" required />

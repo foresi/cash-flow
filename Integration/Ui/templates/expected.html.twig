@@ -15,7 +15,7 @@
 
 {% block dialog_body %}
     <form method="post" id="cash-flow-expected-form" action="{{ action }}" class="grid gap-4" novalidate>
-        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\CashFlow\\Infrastructure\\Controller\\CashFlowController::EXPECTED_TOKEN')) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token(constant('Foresi\\CashFlow\\Integration\\Ui\\Controller\\CashFlowController::EXPECTED_TOKEN')) }}">
         <twig:Ui:TextInput type="date" name="expectedOn" id="expectedOn" :label="'cash_flow.expected.field.day'|trans" :help="'cash_flow.expected.field.day_help'|trans" :value="values.expectedOn" :error="errors.expectedOn|default(null)" required />
     </form>
 {% endblock %}

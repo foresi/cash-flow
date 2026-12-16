@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Foresi\CashFlow\Infrastructure\Controller;
+namespace Foresi\CashFlow\Integration\Ui\Controller;
 
 use Foresi\CashFlow\Application\BalanceWrites;
 use Foresi\CashFlow\Application\CashFlowAccess;
@@ -23,7 +23,7 @@ use Foresi\CashFlow\Contract\FlowDirection;
 use Foresi\CashFlow\Contract\FlowFlag;
 use Foresi\CashFlow\Infrastructure\Screen\ExpectedDocumentsScreen;
 use Foresi\CashFlow\Infrastructure\Screen\ForecastScreen;
-use Foresi\CashFlow\Infrastructure\Screen\ForecastTable;
+use Foresi\CashFlow\Integration\Ui\Screen\ForecastTable;
 use Foresi\Instance\Application\InstanceClock;
 use Foresi\Party\Domain\FirmBankAccount;
 use Foresi\Shared\Contract\RefusalKind;
